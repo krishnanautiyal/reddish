@@ -11,9 +11,9 @@ const app = express();
 
 app.use(cors({
     origin: "https://reddish.netlify.app",
-    credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
 }));
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
@@ -26,3 +26,4 @@ app.use(middleware.unknownEndpointHandler);
 app.use(middleware.errorHandler);
 
 module.exports = app;
+
